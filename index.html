@@ -47,6 +47,26 @@ label.f{display:block;font-size:12px;color:var(--mut);margin-bottom:10px}
 .bg i:nth-child(3){background:var(--b2);top:35%;left:30%;width:50%;animation-delay:-9s}
 @keyframes fl{to{transform:translate(12%,10%) scale(1.15)}}
 @media(prefers-reduced-motion:reduce){.bg i{animation:none}}
+.flowlines{position:absolute;inset:0;width:100%;height:100%;color:#d4af37;transform-origin:50% 70%;animation:ribbonfly 7s ease-in-out infinite alternate}
+.flowlines path{fill:none;stroke-linecap:round}
+.flowlines .base{stroke:#c9a227;stroke-width:1;opacity:.85;filter:drop-shadow(0 0 3px #d4af37)}
+.flowlines .ribbon{fill:#fff;opacity:.07;stroke:none}
+.flowlines .ribbon2{fill:#d4af37;opacity:.08;stroke:none}
+.flowlines .flow{stroke:#fff6d8;stroke-width:2;stroke-dasharray:90 310;opacity:1;animation:linemove 5.5s linear infinite;filter:drop-shadow(0 0 7px #ffcf5c) drop-shadow(0 0 2px #fff)}
+.flowlines .flow2{animation-duration:7.5s;animation-delay:-2.5s}
+.flowlines .flow3{animation-duration:6.5s;animation-delay:-4s}
+.flowlines .flow4{animation-duration:8.5s;animation-delay:-1.5s}
+@keyframes linemove{to{stroke-dashoffset:-400}}
+@keyframes ribbonfly{from{transform:translate(-8px,-10px) rotate(-.7deg)}50%{transform:translate(6px,4px) rotate(.4deg)}to{transform:translate(-4px,12px) rotate(.8deg)}}
+.flowlines .band{stroke:url(#goldRibbon);stroke-width:16;opacity:.35;stroke-dasharray:180 220;animation:bandmove 6s linear infinite;filter:blur(1px) drop-shadow(0 0 10px #d4af37)}
+.flowlines .band2{stroke-width:10;opacity:.28;animation-duration:8s;animation-delay:-3s}
+@keyframes bandmove{to{stroke-dashoffset:-400}}
+@media(prefers-reduced-motion:reduce){.flowlines,.flowlines .flow{animation:none}}
+.powered{margin-top:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.8;text-align:center}
+.powered b{color:#e8c766;letter-spacing:.08em}
+footer.appfoot{text-align:center;padding:6px 16px 26px;color:var(--mut);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+footer.appfoot b{color:#a8841c}
+body.view footer.appfoot{display:none}
 .t-aurora{--b1:#0f2027;--b2:#2c5364;--b3:#00f5a0;--b4:#7c3aed}
 .t-sunset{--b1:#3a0ca3;--b2:#f72585;--b3:#ff9e00;--b4:#ff5d8f}
 .t-ocean{--b1:#023e8a;--b2:#0077b6;--b3:#00e5ff;--b4:#7b2ff7}
@@ -54,8 +74,8 @@ label.f{display:block;font-size:12px;color:var(--mut);margin-bottom:10px}
 .t-forest{--b1:#0b3d2e;--b2:#1b7f5c;--b3:#c6f432;--b4:#00c2a8}
 .t-candy{--b1:#7209b7;--b2:#f15bb5;--b3:#fee440;--b4:#00bbf9}
 .in{padding:30px 22px 24px;text-align:center;backdrop-filter:saturate(1.2)}
-.av{width:104px;height:104px;border-radius:50%;margin:0 auto 12px;border:4px solid #fff;background:var(--ac);display:grid;place-items:center;font-size:38px;font-weight:800;overflow:hidden;box-shadow:0 8px 24px #0005}
-.av img{width:100%;height:100%;object-fit:cover}
+.av{width:104px;height:104px;border-radius:50%;margin:0 auto 12px;border:4px solid #fff;background:#fff;color:var(--ac);display:grid;place-items:center;font-size:38px;font-weight:800;overflow:hidden;box-shadow:0 8px 24px #0005}
+.av img{width:100%;height:100%;object-fit:cover;background:#fff}
 .card h1{margin:0;font-size:27px;line-height:1.15;text-shadow:0 2px 12px #0006}
 .card .ds{margin-top:4px;opacity:.95;font-size:15px}
 .tag{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:99px;background:#ffffff30;font-size:12px;font-weight:700;border:1px solid #fff5}
@@ -114,7 +134,7 @@ body.view .wrap{display:none}
 .t-candy .av{border-radius:50%;border-style:dashed}
 .t-ocean .in{padding-top:42px}.t-sunset .av{border-radius:24px}
 .av{width:132px;height:132px}
-.av.logo{background:#fff;border-radius:28px;padding:12px}
+.av.logo{background:#fff;border-radius:28px;padding:12px}.av{background:#fff}
 .av.logo img{object-fit:contain}
 .avlink{text-decoration:none;color:inherit;display:block}
 .act .profileBtn{grid-column:1/-1;background:var(--ac);border-color:transparent;font-size:16px;padding:14px}
@@ -135,11 +155,12 @@ body.view .wrap{display:none}
       <button class="btn g" onclick="nativeShare()"><i class="fa-solid fa-share-nodes"></i> Share</button>
       <button class="btn g" onclick="resetAll()"><i class="fa-solid fa-rotate-left"></i> Reset</button>
     </div>
-    <p class="note"><b>NFC:</b> copy the share link, then write it to an NFC tag as a URL record (for example with the free NFC Tools app). Tapping the card with a phone opens this digital card. Host this file on GitHub Pages so the link works for everyone.</p>
+    <p class="note"><b>Scan / NFC:</b> copy the share link (it now uses <b>?c=</b> so scanning opens the card automatically with no password; the password is only for the owner editor), then write it to an NFC tag as a URL record (for example with the free NFC Tools app), or shorten it for a QR code. Host this file on GitHub Pages so the link works for everyone.</p>
   </aside>
 </div>
 
-<div class="vw"><div id="vc"></div><a class="mk" id="mk" href="#">Create your own TapCard</a></div>
+<footer class="appfoot">powered by <b>GEMZ Ai Studio</b></footer>
+<div class="vw"><div id="vc"></div></div>
 
 <div class="md" id="md" onclick="if(event.target===this)this.classList.remove('on')">
   <div class="mb">
@@ -196,13 +217,16 @@ function grp(list,title){
   return `<div class="gt">${title}</div><div class="sg">`+it.map(p=>{const u=url(p[0],d.links[p[0]]);
     return u?`<a class="sb" href="${esc(u)}" target="_blank" rel="noopener">${bubble(p)}<span>${p[1]}</span></a>`
     :`<button class="sb" onclick="cp('${esc(d.links[p[0]]).replace(/'/g,"")}')">${bubble(p)}<span>${p[1]}</span></button>`}).join("")+`</div>`}
+const DEFAULT_LOGO="logo.png";window.DEFAULT_LOGO=DEFAULT_LOGO;
+function logoFallback(img){const tried=+(img.dataset.tried||0);const next=["logo.jpg","logo.webp"][tried];if(next){img.dataset.tried=tried+1;img.src=next;return}const box=img.parentElement;if(box)box.textContent=img.dataset.init||""}
+function validPhoto(u){u=(u||"").trim();if(!u)return"";if(u.startsWith("data:image/"))return u;if(/^https?:\/\/[^\s]+\.(png|jpe?g|webp|gif|svg)(\?[^\s]*)?$/i.test(u))return u;return""}
 function card(){
   const init=(d.name||"?").trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
   const web=d.web?(/^https?:/i.test(d.web)?d.web:"https://"+d.web):"";
   const ph=(d.phone||"").replace(/[^\d+]/g,"");
   const prof=d.profileLink?(/^https?:/i.test(d.profileLink)?d.profileLink:"https://"+d.profileLink):"";
-  return `<div class="card t-${d.theme}" style="--ac:${d.accent}${d.useColors?`;--b1:${d.c1};--b2:${d.c2}`:""}"><div class="bg"><i></i><i></i><i></i></div><div class="in">
-  ${prof?`<a class="avlink" href="${esc(prof)}" target="_blank" rel="noopener" title="Open profile">`:""}<div class="av ${d.photoFit==="contain"?"logo":""}">${d.photo?`<img src="${esc(d.photo)}" alt="Profile logo or photo" onerror="this.remove()">`:esc(init)}</div>${prof?"</a>":""}
+  return `<div class="card t-${d.theme==="gold"?"aurora":d.theme}" style="--ac:${d.accent}${d.useColors?`;--b1:${d.c1};--b2:${d.c2}`:""}"><div class="bg"><i></i><i></i><i></i><svg class="flowlines" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="goldRibbon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4af37" stop-opacity="0"/><stop offset=".35" stop-color="#ffdf8e"/><stop offset=".55" stop-color="#fff6d8"/><stop offset=".75" stop-color="#d4af37"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/></linearGradient></defs><path class="band" d="M-20,438 C120,428 262,348 420,182"/><path class="band band2" d="M-20,478 C142,456 284,386 420,264"/><path class="band band2" d="M-20,542 C122,500 282,500 420,546"/><path class="ribbon" d="M-20,470 C90,420 210,470 300,400 C350,362 390,300 420,230 L420,580 L-20,580 Z"/><path class="ribbon2" d="M-20,520 C110,470 240,530 420,460 L420,580 L-20,580 Z"/><path class="base" d="M-20,438 C120,428 262,348 420,182"/><path class="flow" d="M-20,438 C120,428 262,348 420,182"/><path class="base" d="M-20,478 C142,456 284,386 420,264"/><path class="flow flow2" d="M-20,478 C142,456 284,386 420,264"/><path class="base" d="M-20,542 C122,500 282,500 420,546"/><path class="flow flow3" d="M-20,542 C122,500 282,500 420,546"/></svg></div><div class="in">
+  ${prof?`<a class="avlink" href="${esc(prof)}" target="_blank" rel="noopener" title="Open profile">`:""}<div class="av ${(d.photoFit==="contain"||!validPhoto(d.photo))?"logo":""}"><img src="${esc(validPhoto(d.photo)||DEFAULT_LOGO)}" alt="Profile logo or photo" data-init="${esc(init)}" onerror="logoFallback(this)"></div>${prof?"</a>":""}
   <h1>${esc(d.name)||"Your name"}</h1>
   <div class="ds">${esc(d.title)}${d.type==="business"&&d.company?` · <b>${esc(d.company)}</b>`:""}</div>
   <span class="tag"><i class="fa-solid ${d.type==="business"?"fa-briefcase":"fa-user"}"></i> ${d.type==="business"?"Business":"Personal"} profile</span>
@@ -217,6 +241,7 @@ function card(){
   </div>
   <div class="ci">${ph?`<i class="fa-solid fa-phone"></i> ${esc(d.phone)}<br>`:""}${d.email?`<i class="fa-solid fa-envelope"></i> ${esc(d.email)}<br>`:""}${d.address?`<i class="fa-solid fa-location-dot"></i> ${esc(d.address)}`:""}</div>
   ${grp(SOC,"Social media")}${grp(MSG,"Messaging &amp; community")}
+  <div class="powered">powered by <b>GEMZ Ai Studio</b></div>
   </div></div>`}
 function paint(){$("pv").innerHTML=card()}
 function upd(k,v){d[k]=v;save();paint()}
@@ -241,19 +266,19 @@ function build(){
    <p class="note">WhatsApp and Viber: phone number with country code. WeChat: ID (tap copies it).</p></div>
   <div class="panel"><h2>Profile logo / photo</h2>
    <div class="up">
-    ${d.photo?`<img class="${d.photoFit==="contain"?"logo":""}" src="${esc(d.photo)}" alt="Profile logo or photo preview">`:`<div class="av" style="--ac:${d.accent}">${esc((d.name||"?").trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase())}</div>`}
-    <label class="f">Upload profile logo or photo (maximum 50 KB)
-     <input type="file" accept="image/*" onchange="uploadPhoto(this)"></label>
+    ${validPhoto(d.photo)?`<img class="${d.photoFit==="contain"?"logo":""}" src="${esc(validPhoto(d.photo))}" alt="Profile logo or photo preview">`:`<div class="av" style="--ac:${d.accent}">${esc((d.name||"?").trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase())}</div>`}
+    <label class="f">Upload profile logo or photo — PNG, JPG or WEBP
+     <input type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" onchange="uploadPhoto(this)"></label>
     <div class="seg">
      <button class="${d.photoFit!=="contain"?"on":""}" onclick="setPhotoFit('cover')">Photo (fill circle)</button>
      <button class="${d.photoFit==="contain"?"on":""}" onclick="setPhotoFit('contain')">Logo (show full logo)</button></div>
     ${d.photo?`<button class="btn g" onclick="removePhoto()">Remove image</button>`:""}
-    <p class="note">The image is shown large and clear at the top of the card. Files over 50 KB are rejected — please compress the image first. An uploaded image makes the share link long, so the QR code may not fit; a photo URL works better for QR/NFC.</p>
+    <p class="note"><b>Logo upload:</b> choose a PNG, JPG or WEBP image above (any file name). The app uploads it to cloud storage and visitors see the logo after scanning the QR code, on a white background. After uploading, copy a new share link and make a new short URL / QR.</p>
    </div>
-   <div style="margin-top:14px">${field("photo","…or profile image URL","https://…/photo.jpg")}
+   <div style="margin-top:14px">${field("photo","…or profile image URL (must end .png, .jpg or .webp)","https://gemz8.github.io/EcardAi04/logo.png")}
    ${field("profileLink","Profile button link (your HTML page or any URL)","https://example.com/profile.html")}</div>
    <p class="note">When a visitor taps the <b>View Profile</b> button (or the profile image), this link opens.</p></div>
-  <div class="panel"><h2>AI style templates</h2>
+  <div class="panel"><h2>AI style templates (moving lines on every template)</h2>
    <div class="tpl">${TH.map(t=>`<button class="${d.theme===t[0]?"on":""}" onclick="setTemplate('${t[0]}')"><span class="sw" style="background:${t[2]}"></span><b>${t[1]}</b><small>${t[7]}</small></button>`).join("")}</div>
    <div class="cols">
     <label class="f">Accent / button colour<input type="color" value="${d.accent}" oninput="upd('accent',this.value)" style="height:44px;padding:4px"></label>
@@ -262,10 +287,10 @@ function build(){
    </div>
    <div class="btns"><button class="btn g" onclick="resetColors()">Use template colours</button></div>
    <p class="note">Pick one of the 6 AI templates, then change the template colours if you like. The card background has an animated AI grid, glowing orbs and a rotating light sweep.</p></div>
-  <div class="panel"><h2>Owner</h2>
+  <div class="panel"><h2>Owner password (only for owner)</h2>
    <label class="f">New owner password<input type="password" id="newOwnerPw" placeholder="At least 6 characters" autocomplete="new-password"></label>
-   <button class="btn g" onclick="changeOwnerPassword()">Change owner password</button>
-   <p class="note">The editor is locked with your owner password. People who open your shared card link do not need a password.</p></div>`;
+   <button class="btn g" onclick="changeOwnerPassword()">Reset owner password</button>
+   <p class="note">This password is only for you, the owner, to open the editor. People who scan your QR card open the card automatically — no password for them.</p></div>`;
   paint()}
 function row(p){return `<div class="sr"><span class="ic" style="background:${p[3]};color:${p[5]||"#fff"}">${ico(p)}</span><input placeholder="${p[1]}" value="${esc(d.links[p[0]])}" oninput="updL('${p[0]}',this.value)"></div>`}
 function setTemplate(k){d.theme=k;const t=TH.find(x=>x[0]===k);if(t){d.c1=t[3];d.c2=t[4]}d.useColors=false;save();build()}
@@ -273,14 +298,40 @@ function setColor(k,v){d[k]=v;d.useColors=true;save();paint()}
 function resetColors(){const t=TH.find(x=>x[0]===d.theme);if(t){d.c1=t[3];d.c2=t[4]}d.useColors=false;save();build()}
 function setPhotoFit(v){d.photoFit=v;save();build()}
 function removePhoto(){d.photo="";save();build()}
+const SUPABASE_URL="https://abfvubofdzuyajboeyqz.supabase.co";
+const SUPABASE_KEY="sb_publishable_-ssELxEnx11qD3p9yWjUvQ_KSnxF1P0";
+async function uploadLogoToSupabase(blob){
+  const name="logo-"+Date.now()+"-"+Math.random().toString(36).slice(2,10)+".jpg";
+  const res=await fetch(SUPABASE_URL+"/storage/v1/object/logos/"+name,{
+    method:"POST",
+    headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"image/jpeg","x-upsert":"false"},
+    body:blob});
+  if(!res.ok){let t="";try{t=await res.text()}catch(e){}throw new Error("Upload failed "+res.status+" "+t.slice(0,160))}
+  return SUPABASE_URL+"/storage/v1/object/public/logos/"+name}
 function uploadPhoto(input){
   const f=input.files&&input.files[0];if(!f)return;
-  if(!f.type.startsWith("image/")){toast("Please choose an image file");input.value="";return}
-  if(f.size>50*1024){toast("Image is "+Math.round(f.size/1024)+" KB — maximum is 50 KB. Please compress it first.");input.value="";return}
-  const r=new FileReader();
-  r.onload=()=>{d.photo=r.result;save();build();toast("Profile image added ("+Math.max(1,Math.round(f.size/1024))+" KB)")};
-  r.onerror=()=>toast("Could not read that image");
-  r.readAsDataURL(f)}
+  if(!/\.(png|jpe?g|webp)$/i.test(f.name)&&!["image/png","image/jpeg","image/webp"].includes(f.type)){toast("Please choose a PNG, JPG or WEBP image");input.value="";return}
+  toast("Uploading logo…");
+  const url=URL.createObjectURL(f);const img=new Image();
+  img.onload=()=>{
+    URL.revokeObjectURL(url);
+    const size=512,scale=Math.min(1,size/Math.max(img.width,img.height));
+    const cv=document.createElement("canvas");
+    cv.width=Math.max(1,Math.round(img.width*scale));cv.height=Math.max(1,Math.round(img.height*scale));
+    const ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.drawImage(img,0,0,cv.width,cv.height);
+    cv.toBlob(async blob=>{
+      if(!blob){toast("Could not read that image");return}
+      try{
+        d.photo=await uploadLogoToSupabase(blob);
+        save();build();
+        toast("Logo uploaded — visitors will see it after scanning");
+      }catch(e){
+        toast(e.message||"Logo upload failed");console.error(e);
+      }
+    },"image/jpeg",.88)};
+  img.onerror=()=>{URL.revokeObjectURL(url);toast("Could not read that image")};
+  img.src=url}
 /* owner login */
 async function pwHash(t){
   if(window.crypto&&crypto.subtle){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("tapcard-owner:"+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){}}
@@ -289,11 +340,12 @@ function showLock(){
   const has=!!localStorage.getItem("tapcard_owner_hash");
   $("lockBox").innerHTML=`<i class="fa-solid fa-lock" style="font-size:34px;color:var(--ac)"></i>
    <h2>${has?"Owner login":"Create owner password"}</h2>
-   <p>${has?"Enter your owner password to edit this e-card.":"First time here: create the owner password for this e-card editor. Remember it — you will need it to log in next time."}</p>
+   <p>${has?"Enter your owner password to edit this e-card. This password is only for the owner. Visitors who scan your QR card open it automatically — no password for them.":"First time here: create the owner password for this e-card editor. Remember it — you will need it to log in next time."}</p>
    ${has?"":'<input type="password" id="pw1" placeholder="Create password (at least 6 characters)" autocomplete="new-password">'}
    <input type="password" id="pw2" placeholder="${has?"Owner password":"Repeat password"}" autocomplete="${has?"current-password":"new-password"}" onkeydown="if(event.key==='Enter')ownerLogin()">
    <button class="btn" onclick="ownerLogin()">${has?"Login":"Create password &amp; open editor"}</button>
-   <p id="lockMsg" style="color:#c0392b"></p>`;
+   <p id="lockMsg" style="color:#c0392b"></p>
+   ${has?'<button class="btn g" style="width:100%" onclick="showOwnerReset()">Owner: forgot / reset password</button>':""}`;
   $("lock").classList.add("on");
   const first=$("pw1")||$("pw2");if(first)first.focus()}
 async function ownerLogin(){
@@ -308,16 +360,33 @@ async function ownerLogin(){
   sessionStorage.setItem("tapcard_owner_unlocked","1");
   $("lock").classList.remove("on");build()}
 function ownerLogout(){sessionStorage.removeItem("tapcard_owner_unlocked");showLock()}
+function showOwnerReset(){
+  $("lockBox").innerHTML=`<i class="fa-solid fa-key" style="font-size:34px;color:var(--ac)"></i>
+   <h2>Reset owner password</h2>
+   <p>Only the owner should do this. Create a new owner password for the editor. Your card details are not deleted.</p>
+   <input type="password" id="rp1" placeholder="New owner password (at least 6 characters)" autocomplete="new-password">
+   <input type="password" id="rp2" placeholder="Repeat new password" autocomplete="new-password" onkeydown="if(event.key==='Enter')doOwnerReset()">
+   <button class="btn" onclick="doOwnerReset()">Reset password &amp; open editor</button>
+   <button class="btn g" style="width:100%;margin-top:8px" onclick="showLock()">Back to login</button>
+   <p id="lockMsg" style="color:#c0392b"></p>`;
+  $("rp1").focus()}
+async function doOwnerReset(){
+  const p1=$("rp1").value,p2=$("rp2").value;
+  if(p1.length<6){$("lockMsg").textContent="Password must be at least 6 characters.";return}
+  if(p1!==p2){$("lockMsg").textContent="Passwords do not match.";return}
+  localStorage.setItem("tapcard_owner_hash",await pwHash(p1));
+  sessionStorage.setItem("tapcard_owner_unlocked","1");
+  $("lock").classList.remove("on");build();toast("Owner password reset")}
 async function changeOwnerPassword(){
   const v=$("newOwnerPw").value;
   if(v.length<6){toast("Password must be at least 6 characters");return}
   localStorage.setItem("tapcard_owner_hash",await pwHash(v));
-  $("newOwnerPw").value="";toast("Owner password changed")}
+  $("newOwnerPw").value="";toast("Owner password reset")}
 /* sharing */
-function enc(o){const c=JSON.parse(JSON.stringify(o));Object.keys(c).forEach(k=>{if(c[k]===""||c[k]==null)delete c[k]});Object.keys(c.links||{}).forEach(k=>{if(!c.links[k].trim())delete c.links[k]});
+function enc(o){const c=JSON.parse(JSON.stringify(o));c.photo=validPhoto(c.photo);if(c.photo.startsWith("data:"))delete c.photo; /* uploaded image stays out of the link; scanned card uses logo.png from the repository, so the link stays short */Object.keys(c).forEach(k=>{if(c[k]===""||c[k]==null)delete c[k]});Object.keys(c.links||{}).forEach(k=>{if(!c.links[k].trim())delete c.links[k]});
   return btoa(unescape(encodeURIComponent(JSON.stringify(c)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function dec(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return JSON.parse(decodeURIComponent(escape(atob(s))))}
-function shareURL(){return location.href.split("#")[0]+"#c="+enc(d)}
+function shareURL(){return location.origin+location.pathname+"?c="+enc(d)}
 function toast(m){const t=$("ts");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",2200)}
 function cp(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copied"),()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();toast("Copied")})}
 function copyLink(){cp(shareURL())}
@@ -334,8 +403,20 @@ function vcf(){
 function resetAll(){if(confirm("Reset the card and clear all fields?")){d=JSON.parse(JSON.stringify(DEF));save();build()}}
 /* start */
 (function(){
-  const m=location.hash.match(/^#c=(.+)$/);
-  if(m){try{d=Object.assign({},DEF,dec(m[1]));d.links=d.links||{};document.body.classList.add("view");$("vc").innerHTML=card();$("mk").href=location.href.split("#")[0];document.title=(d.name||"TapCard")+" – Digital Card";return}catch(e){}}
+  const m=location.search.match(/[?&]c=([^&]+)/)||location.hash.match(/[#&]c=([^&]+)/);
+  if(m){
+    // Scanned / shared card: open automatically, NO password (password is owner-editor only).
+    document.body.classList.add("view");$("lock").classList.remove("on");
+    
+    try{
+      d=Object.assign({},DEF,dec(decodeURIComponent(m[1])));d.links=d.links||{};
+      $("vc").innerHTML=card();document.title=(d.name||"TapCard")+" – Digital Card";
+    }catch(e){
+      $("vc").innerHTML='<div class="card t-aurora" style="--ac:#7c3aed"><div class="bg"><i></i><i></i><i></i></div><div class="in"><h1>Card link problem</h1><p class="bio">This card link is damaged or incomplete. Please ask the card owner for a new link or QR code.</p><div class="powered">powered by <b>GEMZ Ai Studio</b></div></div></div>';
+    }
+    return;
+  }
+  if(d.theme==="gold"){d.theme="aurora";d.accent="#7c3aed";d.c1="#0f2027";d.c2="#2c5364";d.useColors=false;save()}
   if(sessionStorage.getItem("tapcard_owner_unlocked")==="1")build();else{build();showLock()}})();
 </script>
 </body>
